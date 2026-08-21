@@ -1,0 +1,69 @@
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "component-library"
+import type { ChartConfig } from "component-library"
+import { Bar, BarChart, CartesianGrid, XAxis, Line, LineChart } from "recharts"
+
+const revenueData = [
+  { month: "Jan", revenue: 18600 },
+  { month: "Feb", revenue: 30500 },
+  { month: "Mar", revenue: 23700 },
+  { month: "Apr", revenue: 27300 },
+  { month: "May", revenue: 34900 },
+  { month: "Jun", revenue: 31400 },
+]
+
+const revenueConfig = {
+  revenue: { label: "Revenue", color: "var(--chart-1)" },
+} satisfies ChartConfig
+
+const trafficData = [
+  { month: "Jan", organic: 1860, paid: 800 },
+  { month: "Feb", organic: 3050, paid: 1200 },
+  { month: "Mar", organic: 2370, paid: 980 },
+  { month: "Apr", organic: 2730, paid: 1400 },
+  { month: "May", organic: 3490, paid: 1650 },
+  { month: "Jun", organic: 3140, paid: 1520 },
+]
+
+const trafficConfig = {
+  organic: { label: "Organic", color: "var(--chart-1)" },
+  paid: { label: "Paid", color: "var(--chart-2)" },
+} satisfies ChartConfig
+
+export function Default() {
+  return (
+    <ChartContainer config={revenueConfig} className="h-56 w-full max-w-96">
+      <BarChart data={revenueData}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
+      </BarChart>
+    </ChartContainer>
+  )
+}
+
+export function LineVariant() {
+  return (
+    <ChartContainer config={trafficConfig} className="h-56 w-full max-w-96">
+      <LineChart data={trafficData}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <Line
+          type="monotone"
+          dataKey="organic"
+          stroke="var(--color-organic)"
+          strokeWidth={2}
+          dot={false}
+        />
+        <Line
+          type="monotone"
+          dataKey="paid"
+          stroke="var(--color-paid)"
+          strokeWidth={2}
+          dot={false}
+        />
+      </LineChart>
+    </ChartContainer>
+  )
+}

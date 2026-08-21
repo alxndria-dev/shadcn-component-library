@@ -1,0 +1,32 @@
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "component-library"
+import type { ChartConfig } from "component-library"
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+
+const salesData = [
+  { category: "Furniture", sales: 4200 },
+  { category: "Electronics", sales: 6800 },
+  { category: "Apparel", sales: 3100 },
+  { category: "Grocery", sales: 5400 },
+]
+
+const salesConfig = {
+  sales: { label: "Sales", color: "var(--chart-1)" },
+} satisfies ChartConfig
+
+// defaultIndex forces the tooltip into its active state so it renders in a
+// static capture without a real pointer hover.
+export function Default() {
+  return (
+    <ChartContainer config={salesConfig} className="h-56 w-96">
+      <BarChart data={salesData}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="category" tickLine={false} axisLine={false} />
+        <ChartTooltip
+          defaultIndex={1}
+          content={<ChartTooltipContent />}
+        />
+        <Bar dataKey="sales" fill="var(--color-sales)" radius={4} />
+      </BarChart>
+    </ChartContainer>
+  )
+}

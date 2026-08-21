@@ -1,0 +1,29 @@
+import { ChartContainer, ChartLegend, ChartLegendContent } from "component-library"
+import type { ChartConfig } from "component-library"
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+
+const budgetData = [
+  { quarter: "Q1", budget: 12000, actual: 10800 },
+  { quarter: "Q2", budget: 14500, actual: 15200 },
+  { quarter: "Q3", budget: 13800, actual: 12600 },
+  { quarter: "Q4", budget: 16200, actual: 17100 },
+]
+
+const budgetConfig = {
+  budget: { label: "Budget", color: "var(--chart-1)" },
+  actual: { label: "Actual", color: "var(--chart-2)" },
+} satisfies ChartConfig
+
+export function Default() {
+  return (
+    <ChartContainer config={budgetConfig} className="h-56 w-full max-w-96">
+      <BarChart data={budgetData}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="quarter" tickLine={false} axisLine={false} />
+        <Bar dataKey="budget" fill="var(--color-budget)" radius={4} />
+        <Bar dataKey="actual" fill="var(--color-actual)" radius={4} />
+        <ChartLegend content={<ChartLegendContent />} />
+      </BarChart>
+    </ChartContainer>
+  )
+}

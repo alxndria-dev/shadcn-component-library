@@ -1,0 +1,33 @@
+{
+  "projectId": "9fb3a530-edd6-4dd8-9a0d-afddfa200d43",
+  "shape": "package",
+  "pkg": "component-library",
+  "globalName": "ComponentLibrary",
+  "srcDir": "components/ui",
+  "tsconfig": "tsconfig.json",
+  "buildCmd": "npm run build && node .design-sync/extract-css.mjs",
+  "cssEntry": ".design-sync/.cache/compiled.css",
+  "extraFonts": [".design-sync/.cache/fonts/fonts.css"],
+  "readmeHeader": ".design-sync/conventions.md",
+  "overrides": {
+    "AlertDialog": { "cardMode": "single", "primaryStory": "Default" },
+    "Dialog": { "cardMode": "single", "primaryStory": "Default" },
+    "Drawer": { "cardMode": "single", "primaryStory": "Default" },
+    "Sheet": { "cardMode": "single", "primaryStory": "Right" },
+    "Combobox": { "cardMode": "single", "primaryStory": "Default" },
+    "ContextMenu": { "cardMode": "single", "primaryStory": "Default" },
+    "HoverCard": { "cardMode": "single", "primaryStory": "Default" },
+    "Popover": { "cardMode": "single", "primaryStory": "Default" },
+    "Progress": { "cardMode": "single", "primaryStory": "Default" },
+    "Toast": { "cardMode": "single", "primaryStory": "Default" },
+    "Toaster": { "cardMode": "single", "primaryStory": "Default" },
+    "Tooltip": { "cardMode": "single", "primaryStory": "Default" },
+    "Alert": { "cardMode": "column" },
+    "DropdownMenu": { "cardMode": "single", "primaryStory": "Default" },
+    "Menubar": { "cardMode": "single", "primaryStory": "Default" },
+    "NavigationMenu": { "cardMode": "single", "primaryStory": "Default" },
+    "Pagination": { "cardMode": "column" },
+    "ResizablePanel": { "cardMode": "column" },
+    "Tabs": { "cardMode": "column" }
+  }
+}
