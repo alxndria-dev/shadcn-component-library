@@ -2,6 +2,10 @@
 
 This is a Next.js template with shadcn/ui.
 
+
+https://github.com/user-attachments/assets/a1b08d8b-7b12-484d-a3c4-7c9b7bd42c62
+
+
 ## Adding components
 
 To add components to your app, run the following command:
